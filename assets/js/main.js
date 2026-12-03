@@ -176,6 +176,20 @@
     reels.forEach(function (r) { vio.observe(r); });
   }
 
+  // ---------- Pubs YouTube : le lecteur ne se charge qu'au clic ----------
+  d.querySelectorAll("[data-yt]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.querySelector("iframe")) return;
+      reels.forEach(function (o) { var ov = o.querySelector("video"); if (ov) ov.muted = true; });
+      var f = d.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(b.getAttribute("data-yt")) + "?autoplay=1&playsinline=1&rel=0";
+      f.title = "ACHANAN CAR - YouTube";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      b.innerHTML = ""; b.appendChild(f);
+    });
+  });
+
   // ---------- Galerie : visionneuse ----------
   var gal = d.getElementById("gallery");
   if (gal) {
