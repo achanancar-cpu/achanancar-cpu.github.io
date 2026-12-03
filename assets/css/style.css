@@ -48,7 +48,8 @@ html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{letter-spacing:0;line-h
 .topbar a:hover{color:var(--gold)}
 header.site{position:sticky;top:0;z-index:50;background:rgba(9,9,11,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:76px}
-.brand img{height:46px;width:auto}
+.brand img{height:58px;width:auto}
+footer.site .fgrid4 > div:first-child > img{height:70px;width:auto}
 .menu{display:flex;align-items:center;gap:.15rem;list-style:none;margin:0;padding:0}
 .menu a{white-space:nowrap;color:#e7e3da;padding:.55rem .8rem;border-radius:999px;font-size:.9rem;font-weight:500;transition:.2s}
 .menu a:hover{color:#fff;background:rgba(255,255,255,.07)}
