@@ -9,7 +9,7 @@ var CONFIG = {
 
   whatsapp: "212674040500",        // numéro WhatsApp international, sans + ni espaces
   phone: "+212674040500",
-  email: "",                        // email affiché sur le site (facultatif)
+  email: "achanancar@gmail.com",                      // email affiché sur le site (facultatif)
 
   // Facultatif : clé Web3Forms, utilisée seulement si apiUrl est vide.
   web3formsKey: "",
