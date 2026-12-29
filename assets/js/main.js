@@ -10,6 +10,28 @@
   var d = document, LANGS = ["fr", "ar", "en"], lang = "fr";
   d.documentElement.classList.remove("no-js");
 
+  // ---------- Google Ads (balise + conversions, voir CONFIG.googleAds) ----------
+  var ADS = CONFIG.googleAds || {};
+  function gtag() { window.dataLayer.push(arguments); }
+  if (ADS.id) {
+    window.dataLayer = window.dataLayer || [];
+    gtag("js", new Date()); gtag("config", ADS.id);
+    if (/(^|\.)achanancar\.com$/.test(location.hostname)) {
+      var gs = d.createElement("script"); gs.async = true;
+      gs.src = "https://www.googletagmanager.com/gtag/js?id=" + ADS.id;
+      d.head.appendChild(gs);
+    }
+    // Liens WhatsApp et téléphone, y compris ceux ajoutés après coup (cartes de voitures).
+    // Pas le catalogue (wa.me/c/...) ni le bouton affiché après une réservation déjà comptée.
+    d.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+      var h = a.getAttribute("href");
+      if (h.indexOf("tel:") === 0) adsEvent("call");
+      else if (h.indexOf("https://wa.me/" + CONFIG.whatsapp) === 0 && !a.closest(".alert.ok")) adsEvent("whatsapp");
+    }, true);
+  }
+  function adsEvent(kind) { if (ADS.id && ADS[kind]) gtag("event", "conversion", { send_to: ADS.id + "/" + ADS[kind] }); }
+
   // ---------- Langue ----------
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function t(key, vars) {
@@ -336,6 +358,7 @@
         api({ action: "book", name: data.name, phone: data.phone, email: data.email, car: carSel.value, start: bStart.value, end: bEnd.value,
               pickup: el("b-pickup").value, dropoff: el("b-dropoff").value, address: data.address, message: data.message, lang: lang, botcheck: el("b-hp").value })
         .then(function (j) {
+          adsEvent("booking");
           var wt = waText.replace(t("wa.booking"), t("wa.booking") + "\n" + t("f.ref") + " : " + j.ref);
           showAlert(box, true, "f.ok.title", "f.ok.text2", wt, j.ref); bf.reset();
         }).catch(function (er) {
@@ -352,6 +375,7 @@
         "Adresse / vol": data.address || "-", "Message": data.message || "-", "Langue du client": lang.toUpperCase(),
         "Statut": "À VÉRIFIER — disponibilité non confirmée", botcheck: ""
       }).then(function () {
+        adsEvent("booking");
         showAlert(box, true, "f.ok.title", "f.ok.text", waText); bf.reset();
       }).catch(function () {
         showAlert(box, false, "f.err.title", "f.err.text", waText);

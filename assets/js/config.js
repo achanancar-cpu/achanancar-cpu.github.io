@@ -18,5 +18,14 @@ var CONFIG = {
     facebook: "https://www.facebook.com/achanancar",
     instagram: "https://www.instagram.com/achanancar/",
     tiktok: "https://www.tiktok.com/@achanancar"
+  },
+
+  // Google Ads : mesure des contacts (compte 518-902-4286). id "" = mesure désactivée.
+  // Actif seulement sur achanancar.com ; jamais sur la page admin.
+  googleAds: {
+    id: "AW-840329379",
+    whatsapp: "Lw6pCNDv-tcdEKPR2ZAD",     // « Clic WhatsApp (site) »
+    call: "zMkzCNPv-tcdEKPR2ZAD",         // « Clic appel téléphone (site) »
+    booking: "lb50CM3v-tcdEKPR2ZAD"       // « Demande de réservation (site) »
   }
 };
